@@ -327,6 +327,7 @@ if (findGaragesBtn && garagesMapModal) {
             }
 
             const filteredGarages = allGarages.filter(garage => {
+                if (garage.status === "offline") return false;
                 if (!Number.isFinite(Number(garage.lat)) || !Number.isFinite(Number(garage.lng))) return false;
                 let serviceMatch = true;
                 if (selectedServices.length > 0) {
