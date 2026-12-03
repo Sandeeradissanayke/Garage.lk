@@ -170,6 +170,7 @@ function triggerNotification() {
     }
 }
 
+
 // ඉල්ලීම භාර ගැනීම
 function acceptRequest(id) {
     db.collection("requests").doc(id).update({
