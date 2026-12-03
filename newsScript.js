@@ -135,38 +135,6 @@ async function loadNews(grid) {
         grid.replaceChildren(status);
     }
 }
+
 async function loadNewsDetail() {
-    const id = new URLSearchParams(window.location.search).get('id');
-    if (!id || !document.querySelector('.news-detail-main')) return;
-    try {
-        const doc = await getNewsDatabase().collection('news').doc(id).get();
-        if (!doc.exists) throw new Error('News article was not found.');
-        const news = doc.data();
-        const title = document.querySelector('.news-detail-title');
-        const meta = document.querySelector('.news-detail-meta span');
-        const image = document.querySelector('.news-detail-image');
-        const content = document.querySelector('.news-detail-content');
-        const breadcrumb = document.querySelector('.breadcrumbs span');
-        if (title) title.textContent = news.title || 'News';
-        if (meta) meta.textContent = newsDate(news.createdAt);
-        if (breadcrumb) breadcrumb.textContent = news.title || 'News';
-        if (image) {
-            if (news.imageUrl) image.src = news.imageUrl;
-            image.alt = news.imageAlt || news.title || 'News article image';
-        }
-        if (content) {
-            content.replaceChildren();
-            (news.content || news.summary || '').split(/\n\s*\n/).filter(Boolean).forEach(paragraph => {
-                const p = document.createElement('p');
-                p.textContent = paragraph;
-                content.append(p);
-            });
-        }
-        const learnMore = document.querySelector('.learn-more-container');
-        if (learnMore) learnMore.style.display = 'none';
-    } catch (error) {
-        console.error('Unable to load news article:', error);
-        const title = document.querySelector('.news-detail-title');
-        if (title) title.textContent = 'News article could not be loaded';
-    }
-}
+    const id = new URLSearchParams(window.location.search).get
