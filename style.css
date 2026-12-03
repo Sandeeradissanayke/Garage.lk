@@ -1213,24 +1213,32 @@ body.light-mode .footer-logo p {
         font-size: 24px;
     }
 <<<<<<< HEAD
+.phone-btn {
+    display: none;
+    background-color: #007bff;
+    /* Phone නිල් පාට */
 }
-=======
+
+/* ෆෝන් එකෙන් බලද්දී පමණක් Phone Call බොත්තම පෙන්වා බොත්තම් කුඩා කිරීම */
+@media screen and (max-width: 768px) {
+    .phone-btn {
+        display: flex;
+    }
+
+    .floating-contact-buttons {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .float-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
 }
 
 @media print {
-    .floating-whatsapp,
     .floating-contact-buttons {
         display: none !important;
     }
 }
-.phone-float {
-    display: none;
-    background: linear-gradient(135deg, #1d3eff, #0e24cc);
-}
-@media screen and (max-width: 768px) {
-    .phone-float {
-        display: flex;
-    }
-}
-
->>>>>>> 6d764fc (Show call button on mobile only)
